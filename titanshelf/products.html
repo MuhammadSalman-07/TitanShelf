@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Stock — TitanShelf</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">TS</div>
+        <div>
+          <span class="brand-name">TitanShelf</span>
+          <span class="brand-sub">Executive Portal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="products.html" class="nav-link active">Products &amp; Stock</a>
+        <a href="staff.html" class="nav-link">Staff Directory</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-block">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <span class="topbar-eyebrow">Active Workspace</span>
+          <h1 id="companyNameDisplay" class="company-title">Loading company...</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="badge badge-info">Currency: PKR</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="section-header">
+          <div>
+            <h2>Products &amp; Stock</h2>
+            <p>Add catalog items, track live stock levels, and spot low-inventory alerts.</p>
+          </div>
+        </section>
+
+        <!-- Add Product Form Panel -->
+        <section class="panel" aria-labelledby="addProductHeading">
+          <div class="panel-header">
+            <h3 id="addProductHeading">Add New Product</h3>
+            <p>Enter product details in PKR. Photos are optional and capped at 0.5 MB (500 KB).</p>
+          </div>
+
+          <form id="productForm" class="form-grid">
+            <div class="form-group">
+              <label for="prodName">Product Name</label>
+              <input
+                type="text"
+                id="prodName"
+                placeholder="e.g., Dell 24-inch Monitor"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prodSku">SKU / Item Code</label>
+              <input
+                type="text"
+                id="prodSku"
+                placeholder="e.g., MON-2401"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prodCategory">Category</label>
+              <input
+                type="text"
+                id="prodCategory"
+                placeholder="e.g., Electronics, Hardware"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prodPrice">Unit Price (PKR)</label>
+              <input
+                type="number"
+                id="prodPrice"
+                min="0"
+                step="0.01"
+                placeholder="e.g., 28500"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prodQty">Initial Stock Quantity</label>
+              <input
+                type="number"
+                id="prodQty"
+                min="0"
+                step="1"
+                placeholder="e.g., 25"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="prodLowLimit">Low-Stock Alert Limit</label>
+              <input
+                type="number"
+                id="prodLowLimit"
+                min="0"
+                step="1"
+                value="5"
+                required
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="prodPhotoInput">
+                Product Photo <span class="input-hint">(Optional — JPG, PNG, WebP, max 0.5 MB)</span>
+              </label>
+              <input
+                type="file"
+                id="prodPhotoInput"
+                accept="image/jpeg, image/png, image/webp"
+              />
+              <p id="prodFileError" class="error-msg field-error" role="alert"></p>
+            </div>
+
+            <div class="form-actions full-width">
+              <button type="submit" class="btn btn-primary">Save Product</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Inventory Table Panel -->
+        <section class="panel" aria-labelledby="inventoryListHeading">
+          <div class="panel-toolbar">
+            <div>
+              <h3 id="inventoryListHeading">Inventory Catalog</h3>
+              <p>Use the + and - controls to update live stock counts.</p>
+            </div>
+            <div class="search-bar">
+              <label for="productSearch" class="sr-only">Search products by name</label>
+              <input
+                type="search"
+                id="productSearch"
+                placeholder="Search products by name or SKU..."
+              />
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Name &amp; SKU</th>
+                  <th>Category</th>
+                  <th>Price (PKR)</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

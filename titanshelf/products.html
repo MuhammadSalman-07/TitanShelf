@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products & Stock — TitanShelf</title>
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="d-lg-flex min-vh-100">
+    <!-- Responsive Offcanvas Sidebar -->
+    <aside
+      class="offcanvas-lg offcanvas-start sidebar-nav-shell"
+      tabindex="-1"
+      id="sidebarMenu"
+      aria-labelledby="sidebarMenuLabel"
+    >
+      <div class="offcanvas-header border-bottom border-ts">
+        <div class="d-flex align-items-center gap-2">
+          <div class="brand-mark" aria-hidden="true">TS</div>
+          <div>
+            <h5 class="offcanvas-title fw-bold text-white lh-1" id="sidebarMenuLabel">TitanShelf</h5>
+            <span class="brand-sub">Executive Portal</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          data-bs-target="#sidebarMenu"
+          aria-label="Close navigation"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body d-flex flex-column p-3 h-100">
+        <div class="d-none d-lg-flex align-items-center gap-2 px-2 pb-3 mb-3 border-bottom border-ts">
+          <div class="brand-mark" aria-hidden="true">TS</div>
+          <div>
+            <span class="brand-name d-block">TitanShelf</span>
+            <span class="brand-sub d-block">Executive Portal</span>
+          </div>
+        </div>
+
+        <nav class="nav flex-column gap-1 flex-grow-1" aria-label="Main Navigation">
+          <a href="dashboard.html" class="nav-link ts-nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="products.html" class="nav-link ts-nav-link active" aria-current="page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+              <path d="m3.3 7 8.7 5 8.7-5M12 22V12"></path>
+            </svg>
+            <span>Products & Stock</span>
+          </a>
+          <a href="staff.html" class="nav-link ts-nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Staff Directory</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 mt-3 border-top border-ts">
+          <button type="button" id="logoutBtn" class="btn btn-danger w-100 fw-semibold">
+            Logout
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-grow-1 d-flex flex-column min-w-0">
+      <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4 py-3">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <button
+            class="btn btn-outline-secondary d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sidebarMenu"
+            aria-controls="sidebarMenu"
+            aria-label="Open menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <span class="topbar-eyebrow d-block">Active Workspace</span>
+            <h1 id="companyNameDisplay" class="company-title text-truncate mb-0">Loading company...</h1>
+          </div>
+        </div>
+        <span class="badge badge-info flex-shrink-0">Currency: PKR</span>
+      </header>
+
+      <main class="container-fluid p-3 p-md-4 flex-grow-1">
+        <section class="mb-4">
+          <h2 class="h4 fw-bold text-white mb-1">Products & Stock</h2>
+          <p class="text-secondary small mb-0">Add catalog items, track live stock levels, and spot low-inventory alerts.</p>
+        </section>
+
+        <!-- Add Product Form Card -->
+        <section class="card ts-card mb-4" aria-labelledby="addProductHeading">
+          <div class="card-body p-3 p-md-4">
+            <div class="mb-3">
+              <h3 id="addProductHeading" class="h5 fw-semibold text-white mb-1">Add New Product</h3>
+              <p class="small text-secondary mb-0">Enter product details in PKR. Photos are optional and capped at 0.5 MB (500 KB).</p>
+            </div>
+
+            <form id="productForm" class="row g-3">
+              <div class="col-12 col-md-6 col-lg-4">
+                <label for="prodName" class="form-label">Product Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="prodName"
+                  placeholder="e.g., Dell 24-inch Monitor"
+                  required
+                />
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                <label for="prodSku" class="form-label">SKU / Item Code</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="prodSku"
+                  placeholder="e.g., MON-2401"
+                  required
+                />
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                <label for="prodCategory" class="form-label">Category</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="prodCategory"
+                  placeholder="e.g., Electronics, Hardware"
+                  required
+                />
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                <label for="prodPrice" class="form-label">Unit Price (PKR)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="prodPrice"
+                  min="0"
+                  step="0.01"
+                  placeholder="e.g., 28500"
+                  required
+                />
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                <label for="prodQty" class="form-label">Initial Stock Quantity</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="prodQty"
+                  min="0"
+                  step="1"
+                  placeholder="e.g., 25"
+                  required
+                />
+              </div>
+
+              <div class="col-12 col-md-6 col-lg-4">
+                <label for="prodLowLimit" class="form-label">Low-Stock Alert Limit</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="prodLowLimit"
+                  min="0"
+                  step="1"
+                  value="5"
+                  required
+                />
+              </div>
+
+              <div class="col-12">
+                <label for="prodPhotoInput" class="form-label">
+                  Product Photo <span class="text-secondary fw-normal small">(Optional — JPG, PNG, WebP, max 0.5 MB)</span>
+                </label>
+                <input
+                  type="file"
+                  class="form-control"
+                  id="prodPhotoInput"
+                  accept="image/jpeg, image/png, image/webp"
+                />
+                <p id="prodFileError" class="text-danger small mt-2 mb-0" role="alert"></p>
+              </div>
+
+              <div class="col-12 d-grid d-sm-flex justify-content-sm-end">
+                <button type="submit" class="btn btn-primary fw-semibold px-4">
+                  Save Product
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Inventory Table Card -->
+        <section class="card ts-card" aria-labelledby="inventoryListHeading">
+          <div class="card-body p-3 p-md-4">
+            <div class="row g-3 align-items-center justify-content-between mb-3">
+              <div class="col-12 col-md-6">
+                <h3 id="inventoryListHeading" class="h5 fw-semibold text-white mb-1">Inventory Catalog</h3>
+                <p class="small text-secondary mb-0">Use the + and - controls to update live stock counts.</p>
+              </div>
+              <div class="col-12 col-md-5 col-lg-4">
+                <label for="productSearch" class="visually-hidden">Search products by name or SKU</label>
+                <input
+                  type="search"
+                  class="form-control"
+                  id="productSearch"
+                  placeholder="Search products by name or SKU..."
+                />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle ts-table mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Photo</th>
+                    <th scope="col">Name & SKU</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Price (PKR)</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap Toast for save / update / error messages -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div id="appToastBody" class="toast-body fw-semibold"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

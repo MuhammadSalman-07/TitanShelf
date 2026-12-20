@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — TitanShelf</title>
+  <link rel="stylesheet" href="bootstrap-5.3.9-dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+  <main class="container py-4 py-lg-5">
+    <div class="row justify-content-center align-items-center g-4 g-lg-5 min-vh-100">
+      <!-- Left Branding Column (Visible on Desktop) -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="d-flex align-items-center gap-3 mb-4">
+          <div class="brand-mark brand-mark-lg" aria-hidden="true">TS</div>
+          <div>
+            <span class="fs-2 fw-bold text-white d-block lh-1">TitanShelf</span>
+            <span class="text-uppercase small text-secondary fw-semibold">Multi-Tenant Business Portal</span>
+          </div>
+        </div>
+
+        <h1 class="display-6 fw-bold text-white mb-3">
+          Run inventory and staff in one isolated workspace.
+        </h1>
+        <p class="lead text-secondary mb-4">
+          Built for growing Pakistani businesses—track stock, catch low-inventory alerts instantly, and manage employees with company-level cloud security.
+        </p>
+
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="card ts-card h-100 p-3">
+              <span class="badge text-bg-primary align-self-start mb-2">RLS Secured</span>
+              <h2 class="h6 text-white mb-1">Isolated Workspaces</h2>
+              <p class="small text-secondary mb-0">Each company sees only its own catalog, valuations, and staff roster.</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card ts-card h-100 p-3">
+              <span class="badge badge-info align-self-start mb-2">Real-Time PKR</span>
+              <h2 class="h6 text-white mb-1">Live KPI Tracking</h2>
+              <p class="small text-secondary mb-0">Instant stock valuation, low-stock flags, and photo uploads.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Card -->
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+        <div class="d-flex d-lg-none align-items-center justify-content-center gap-2 mb-4">
+          <div class="brand-mark" aria-hidden="true">TS</div>
+          <div>
+            <span class="fs-4 fw-bold text-white d-block lh-1">TitanShelf</span>
+            <span class="brand-sub">Executive Portal</span>
+          </div>
+        </div>
+
+        <div class="card ts-card shadow-lg">
+          <div class="card-body p-4 p-md-5">
+            <!-- Bootstrap Pill Tabs (Powered by bootstrap.bundle.min.js) -->
+            <ul class="nav nav-pills nav-fill ts-tabs mb-4" id="authTab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link active"
+                  id="login-tab"
+                  data-bs-toggle="pill"
+                  data-bs-target="#login-pane"
+                  type="button"
+                  role="tab"
+                  aria-controls="login-pane"
+                  aria-selected="true"
+                >
+                  Sign In
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button
+                  class="nav-link"
+                  id="signup-tab"
+                  data-bs-toggle="pill"
+                  data-bs-target="#signup-pane"
+                  type="button"
+                  role="tab"
+                  aria-controls="signup-pane"
+                  aria-selected="false"
+                >
+                  Create Workspace
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content" id="authTabContent">
+              <!-- Login Form -->
+              <div
+                class="tab-pane fade show active"
+                id="login-pane"
+                role="tabpanel"
+                aria-labelledby="login-tab"
+                tabindex="0"
+              >
+                <h2 class="h4 text-white fw-bold mb-1">Welcome back</h2>
+                <p class="small text-secondary mb-4">Sign in to manage your company's inventory and staff.</p>
+
+                <form id="loginForm">
+                  <div class="mb-3">
+                    <label for="loginEmail" class="form-label">Work Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="loginEmail"
+                      placeholder="ceo@company.com"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="loginPassword"
+                      placeholder="Enter your password"
+                      autocomplete="current-password"
+                      required
+                    />
+                  </div>
+
+                  <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    Sign In to Workspace
+                  </button>
+                </form>
+              </div>
+
+              <!-- Sign-Up Form -->
+              <div
+                class="tab-pane fade"
+                id="signup-pane"
+                role="tabpanel"
+                aria-labelledby="signup-tab"
+                tabindex="0"
+              >
+                <h2 class="h4 text-white fw-bold mb-1">Register your company</h2>
+                <p class="small text-secondary mb-4">Launch a private B2B workspace in seconds.</p>
+
+                <form id="signupForm">
+                  <div class="mb-3">
+                    <label for="signupCompany" class="form-label">Company Name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="signupCompany"
+                      placeholder="e.g., Indus Tech Traders"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signupIndustry" class="form-label">Industry</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="signupIndustry"
+                      placeholder="e.g., Electronics Retail, Logistics"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="signupEmail" class="form-label">Admin Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="signupEmail"
+                      placeholder="admin@company.com"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="signupPassword" class="form-label">Password</label>
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="signupPassword"
+                      placeholder="Minimum 6 characters"
+                      minlength="6"
+                      autocomplete="new-password"
+                      required
+                    />
+                  </div>
+
+                  <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    Create Company Account
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Shared Authentication Alert Box (controlled by auth.js) -->
+            <div id="authError" class="alert alert-danger d-none mt-3 mb-0" role="alert"></div>
+          </div>
+        </div>
+
+        <p class="text-center small text-secondary mt-3 mb-0">
+          TitanShelf • Currency: PKR • Made by Titans
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

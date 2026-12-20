@@ -1,0 +1,355 @@
+/* =========================================================
+   TitanShelf — Executive Dark-Blue Theme (Bootstrap 5.3.9)
+   ========================================================= */
+
+:root {
+  --ts-bg: #070d1b;
+  --ts-surface: #0d1629;
+  --ts-surface-elevated: #13203b;
+  --ts-input: #0a1222;
+  --ts-border: rgba(148, 163, 184, 0.16);
+  --ts-border-strong: rgba(96, 165, 250, 0.35);
+  --ts-accent: #3b82f6;
+  --ts-accent-soft: rgba(59, 130, 246, 0.16);
+  --ts-text: #f1f5f9;
+  --ts-muted: #94a3b8;
+
+  /* Override Bootstrap 5.3 theme variables */
+  --bs-body-bg: var(--ts-bg);
+  --bs-body-color: var(--ts-text);
+  --bs-secondary-color: var(--ts-muted);
+  --bs-border-color: var(--ts-border);
+  --bs-primary: #3b82f6;
+  --bs-primary-rgb: 59, 130, 246;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--ts-bg);
+  color: var(--ts-text);
+  min-height: 100vh;
+}
+
+.auth-body {
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 45%),
+              radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.12), transparent 40%),
+              var(--ts-bg);
+}
+
+.border-ts {
+  border-color: var(--ts-border) !important;
+}
+
+/* =========================================
+   Brand Mark & Sidebar
+   ========================================= */
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+.brand-mark-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 1.25rem;
+  border-radius: 14px;
+}
+
+.brand-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ts-muted);
+}
+
+.sidebar-nav-shell {
+  background-color: var(--ts-surface) !important;
+  border-right: 1px solid var(--ts-border);
+}
+
+@media (min-width: 992px) {
+  .sidebar-nav-shell {
+    width: 260px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+.ts-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ts-nav-link:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #ffffff;
+}
+
+.ts-nav-link.active {
+  background-color: var(--ts-accent-soft);
+  color: #60a5fa;
+  border: 1px solid var(--ts-border-strong);
+}
+
+/* =========================================
+   Topbar & Cards
+   ========================================= */
+
+.topbar {
+  background-color: var(--ts-surface);
+  border-bottom: 1px solid var(--ts-border);
+}
+
+.topbar-eyebrow {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ts-muted);
+}
+
+.company-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ts-card {
+  background-color: var(--ts-surface);
+  border: 1px solid var(--ts-border);
+  border-radius: 14px;
+}
+
+.ts-list .list-group-item {
+  background-color: transparent;
+  border-color: var(--ts-border);
+}
+
+/* =========================================
+   KPI Cards
+   ========================================= */
+
+.kpi-card {
+  border-top: 3px solid var(--ts-accent);
+}
+
+.kpi-card.kpi-alert {
+  border-top-color: #ef4444;
+}
+
+.kpi-card.kpi-accent {
+  border-top-color: #38bdf8;
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ts-muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+/* =========================================
+   Auth Tabs & Form Controls
+   ========================================= */
+
+.ts-tabs {
+  background-color: var(--ts-input);
+  border: 1px solid var(--ts-border);
+  border-radius: 10px;
+  padding: 0.25rem;
+}
+
+.ts-tabs .nav-link {
+  color: var(--ts-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+.ts-tabs .nav-link.active {
+  background-color: var(--ts-accent);
+  color: #ffffff;
+}
+
+.form-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 0.35rem;
+}
+
+.form-control {
+  background-color: var(--ts-input);
+  border-color: var(--ts-border);
+  color: var(--ts-text);
+}
+
+.form-control:focus {
+  background-color: var(--ts-input);
+  border-color: var(--ts-accent);
+  color: var(--ts-text);
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+}
+
+.form-control::placeholder {
+  color: #64748b;
+}
+
+.auth-error {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background-color: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.auth-error:empty {
+  display: none;
+}
+
+/* =========================================
+   Tables, Badges & Dynamic JS Elements
+   ========================================= */
+
+.ts-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ts-text);
+  --bs-table-border-color: var(--ts-border);
+  --bs-table-hover-bg: rgba(59, 130, 246, 0.08);
+  --bs-table-hover-color: #ffffff;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.ts-table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ts-muted);
+  background-color: rgba(10, 18, 34, 0.6);
+  border-bottom-color: var(--ts-border-strong);
+  padding: 0.75rem 0.85rem;
+}
+
+.ts-table tbody td {
+  padding: 0.75rem 0.85rem;
+}
+
+/* Badges used across HTML and generated by products.js / staff.js */
+.badge-info {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.badge-ok {
+  background-color: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.badge-low {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.badge-inactive {
+  background-color: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.toggle-status-btn {
+  padding: 0.4rem 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--ts-border-strong);
+  background-color: var(--ts-input);
+}
+
+.thumb-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--ts-border-strong);
+  background-color: var(--ts-input);
+}
+
+.cell-primary {
+  display: block;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.cell-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ts-muted);
+}
+
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.qty-controls .btn-sm {
+  min-width: 28px;
+  padding: 0.18rem 0.45rem;
+  font-weight: 700;
+}
+
+.qty-value {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.table-empty {
+  text-align: center;
+  padding: 2rem 1rem !important;
+  color: var(--ts-muted);
+}
